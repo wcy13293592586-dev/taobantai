@@ -96,10 +96,12 @@ function AssetSlot({
     <div className="space-y-2">
       <div className="flex items-center gap-2">
         {asset ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={asset.url} alt="" className="h-10 max-w-24 rounded bg-[repeating-conic-gradient(#3a332c_0_25%,#241f1a_0_50%)] bg-[length:12px_12px] object-contain" />
+          <div className="relative h-10 w-24 shrink-0 overflow-hidden rounded bg-[repeating-conic-gradient(#3a332c_0_25%,#241f1a_0_50%)] bg-[length:12px_12px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset.url} alt="" className="absolute inset-0 h-full w-full object-contain" />
+          </div>
         ) : (
-          <div className="grid h-10 w-16 place-items-center rounded border border-dashed text-[10px] text-muted-foreground">空</div>
+          <div className="grid h-10 w-16 shrink-0 place-items-center rounded border border-dashed text-[10px] text-muted-foreground">空</div>
         )}
         <div className="min-w-0 flex-1 text-[11px] text-muted-foreground">
           <div className="truncate">{asset ? asset.fileName : "未上传"}</div>
@@ -107,9 +109,8 @@ function AssetSlot({
         </div>
       </div>
       <div className="flex gap-2">
-        <label className="inline-flex">
+        <label className="file-trigger inline-flex">
           <input
-            className="sr-only"
             type="file"
             accept="image/png,image/jpeg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif"
             onChange={(event) => {
@@ -354,9 +355,8 @@ export function TemplatePanel({
         <div className="space-y-2 rounded-lg border border-border p-2">
           <div className="text-[11px] text-muted-foreground">{fontName ? `已载入 ${fontName}` : "可上传 ttf、otf、woff 或 woff2。缺字会改用思源宋体。"}</div>
           <div className="flex gap-2">
-            <label>
+            <label className="file-trigger inline-flex">
               <input
-                className="sr-only"
                 type="file"
                 accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
                 onChange={(event) => {

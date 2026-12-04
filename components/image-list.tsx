@@ -69,7 +69,7 @@ export function ImageList({
     <div className="flex h-full min-h-0 flex-col">
       <div className="space-y-3 border-b border-border p-3">
         <label
-          className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/5 px-3 py-5 text-center transition hover:bg-primary/10"
+          className="file-trigger flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/5 px-3 py-5 text-center transition hover:bg-primary/10"
           onDragOver={(event) => event.preventDefault()}
           onDrop={(event) => {
             event.preventDefault();
@@ -83,7 +83,6 @@ export function ImageList({
           </span>
           <input
             data-testid="file-input"
-            className="sr-only"
             type="file"
             accept="image/jpeg,image/png,image/gif,.jpg,.jpeg,.png,.gif"
             multiple

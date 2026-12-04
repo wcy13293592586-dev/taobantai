@@ -155,3 +155,28 @@ summary::-webkit-details-marker {
   background-size: 20px 20px;
   background-position: 0 0, 0 10px, 10px -10px, -10px 0;
 }
+
+/* File inputs have to stay inside the control that opens them.
+   Tailwind's sr-only is position:absolute, margin:-1px, and clip-path:inset(50%)
+   with no positioned parent, so the input is anchored to the viewport at its
+   static position. Side-asset inputs then sit below the fold, stretch the
+   document, and focusing them (the 上传 click) scrolls the overflow:hidden shell. */
+.file-trigger {
+  position: relative;
+  overflow: clip;
+}
+
+.file-trigger > input[type="file"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 0;
+  cursor: pointer;
+  pointer-events: none;
+}
